@@ -1,22 +1,40 @@
-const DEFAULT_API_BASE_URL = "http://localhost:5000/api";
 const DEFAULT_SITE_URL = "http://localhost:3000";
+/** Local gateway origin, used only when the server-only `API_BASE_URL` is unset outside production. */
+const DEV_GATEWAY_ORIGIN = "http://localhost:5000";
 
 /** Accepts a scheme-less `host:port` (easy to write in a `.env`) — without a scheme axios/SignalR treat the value as a relative or invalid URL and every request silently fails. */
 function withScheme(value: string): string {
   return /^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `http://${value}`;
 }
 
-/** Strips a trailing `/api` (or `/api/`) so a hub URL can be built off the gateway's bare origin. */
-function gatewayOrigin(apiBaseUrl: string): string {
-  return apiBaseUrl.replace(/\/api\/?$/, "");
+/**
+ * Backend gateway origin (no path) from the server-only `API_BASE_URL`, read at call time so it
+ * follows the runtime environment. Server code only — the browser reaches the backend through the
+ * `/api/*` proxy and never sees this value. Empty when unconfigured in production.
+ */
+export function serverApiOrigin(): string {
+  const configured = process.env.API_BASE_URL?.trim();
+  if (configured) return withScheme(configured).replace(/\/+$/, "");
+  return process.env.NODE_ENV === "production" ? "" : DEV_GATEWAY_ORIGIN;
 }
 
-const apiBaseUrl = withScheme(process.env.NEXT_PUBLIC_API_BASE_URL ?? DEFAULT_API_BASE_URL);
+/**
+ * The ChatHub SignalR endpoint is a WebSocket, which a Next.js server cannot proxy, so the browser
+ * connects to the gateway directly — the one place a backend origin is browser-visible. Set
+ * `NEXT_PUBLIC_CHAT_HUB_URL` per environment (inlined at build time); the fallback only serves
+ * local dev. The YARP gateway forwards hub routes at their untouched path (no `/api` prefix).
+ */
+function chatHubUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_CHAT_HUB_URL;
+  if (configured) return withScheme(configured);
+  return process.env.NODE_ENV === "production" ? "" : `${DEV_GATEWAY_ORIGIN}/hubs/chat`;
+}
 
 export const env = {
-  apiBaseUrl,
-  /** This app's own canonical origin, no trailing slash — the base for absolute SEO/OG URLs. */
-  siteUrl: withScheme(process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL).replace(/\/$/, ""),
+  /** Browser: the same-origin `/api` proxy. Server: the gateway directly (server-to-server, no self-hop). */
+  apiBaseUrl: typeof window === "undefined" ? `${serverApiOrigin()}/api` : "/api",
+  /** This app's own canonical origin, no trailing slash — the base for absolute SEO/OG URLs. Server-only; read when pages are prerendered (build), so set it for `next build`. */
+  siteUrl: withScheme(process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, ""),
   /**
    * nova-landing's TenantClient public key (X-Tenant-Client-Key header) for the anonymous
    * Bootstrap fetch — deployment config, not a per-user secret. See shared/lib/bootstrap/.
@@ -28,8 +46,5 @@ export const env = {
    * for login/refresh to resolve which App a session belongs to.
    */
   appCode: process.env.NEXT_PUBLIC_APP_CODE ?? "",
-  /** `ChatHub`'s SignalR endpoint — same derivation rationale as nova-wcm's env module. */
-  chatHubUrl: process.env.NEXT_PUBLIC_CHAT_HUB_URL
-    ? withScheme(process.env.NEXT_PUBLIC_CHAT_HUB_URL)
-    : `${gatewayOrigin(apiBaseUrl)}/hubs/chat`,
+  chatHubUrl: chatHubUrl(),
 } as const;
