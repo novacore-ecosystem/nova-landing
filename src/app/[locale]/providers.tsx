@@ -1,10 +1,11 @@
 "use client";
 
-import { ClientProvider, useClientTheme } from "@novacore/frontend-next-mui/theme";
+import { ClientProvider, useClientTheme } from "@novacore-ecosystem/frontend-next-mui/theme";
 import { QueryClientProvider } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import { useEffect, useState, type ReactNode } from "react";
-import type { InitialAuthState, TranslationBundle } from "@novacore/frontend-foundation";
+import type { TranslationDictionary } from "@novacore-ecosystem/frontend-foundation";
+import type { InitialAuthState } from "@/features/auth/initial-auth-state";
 
 import { I18nProvider } from "@/i18n";
 import type { LandingLocale } from "@/i18n/locale";
@@ -24,7 +25,7 @@ export interface ProvidersProps {
   locale: LandingLocale;
   initialAuthState: InitialAuthState;
   /** Bootstrap-provided tenant translations, read server-side (see `[locale]/layout.tsx`) — this provider can't fetch Bootstrap itself, it's a client component. */
-  tenantTranslations?: TranslationBundle;
+  tenantTranslations?: TranslationDictionary;
   children: ReactNode;
 }
 

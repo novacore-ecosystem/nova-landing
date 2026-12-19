@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Container, Heading, Text } from "@novacore/frontend-next-mui";
+import { Button, Container, Heading, Text } from "@novacore-ecosystem/frontend-next-mui";
 import MuiBox from "@mui/material/Box";
 import { alpha, useTheme } from "@mui/material/styles";
 

@@ -1,4 +1,4 @@
-import { createRealtimeClient, type RealtimeClient } from "@novacore/frontend-foundation/realtime";
+import { createRealtimeClient, type RealtimeClient } from "@novacore-ecosystem/frontend-foundation/realtime";
 
 import { env } from "@/shared/lib/env";
 import type { ChatSession, ConversationLifecycleStatus, StartConversationInput } from "../types";

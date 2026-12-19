@@ -1,5 +1,5 @@
 import MuiBox from "@mui/material/Box";
-import { Badge, Box, Button, Container, Grid, Heading, Text } from "@novacore/frontend-next-mui";
+import { Badge, Box, Button, Container, Grid, Heading, Text } from "@novacore-ecosystem/frontend-next-mui";
 import { Check } from "lucide-react";
 
 import { Surface } from "@/components/landing/visual/surface";

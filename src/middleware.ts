@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Deliberately NOT imported from `@/i18n/locale` (which re-exports `@novacore/frontend-foundation`)
+ * Deliberately NOT imported from `@/i18n/locale` (which re-exports `@novacore-ecosystem/frontend-foundation`)
  * — that package's root barrel also pulls in its `http`/`realtime` modules (axios, SignalR), which
  * use Node.js APIs unsupported by the Edge Runtime middleware executes in. Two small local
  * constants keep middleware genuinely edge-safe; `LANDING_LOCALES` in `src/i18n/locale.ts` remains

@@ -1,14 +1,14 @@
 "use client";
 
-import { IconButton } from "@novacore/frontend-next-mui";
-import { useClientTheme } from "@novacore/frontend-next-mui/theme";
+import { IconButton } from "@novacore-ecosystem/frontend-next-mui";
+import { useClientTheme } from "@novacore-ecosystem/frontend-next-mui/theme";
 import { Moon, Sun } from "lucide-react";
 
 import { useTranslation } from "@/i18n";
 import { THEME_MODE_STORAGE_KEY } from "@/shared/theme/nova-landing-theme";
 
 /**
- * Light/dark switch over the shared `useClientTheme().setThemeConfig` (`@novacore/frontend-next-mui`)
+ * Light/dark switch over the shared `useClientTheme().setThemeConfig` (`@novacore-ecosystem/frontend-next-mui`)
  * — the landing page exposes exactly two states. `ClientProvider` persists nothing itself, so the
  * chosen mode is written to `localStorage` here and restored in `providers.tsx`.
  */

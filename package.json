@@ -19,8 +19,8 @@
   "dependencies": {
     "@hookform/resolvers": "^5.7.1",
     "@microsoft/signalr": "^8.0.7",
-    "@novacore/frontend-foundation": "file:../common/frontend-foundation",
-    "@novacore/frontend-next-mui": "file:../common/frontend-nextjs/packages/mui",
+    "@novacore-ecosystem/frontend-foundation": "file:../common/frontend-foundation",
+    "@novacore-ecosystem/frontend-next-mui": "file:../common/frontend-nextjs/packages/mui",
     "@tanstack/react-query": "^5.65.0",
     "lucide-react": "^0.475.0",
     "next": "^15.1.6",

@@ -1,4 +1,4 @@
-import { Badge, Box, Heading, Text } from "@novacore/frontend-next-mui";
+import { Badge, Box, Heading, Text } from "@novacore-ecosystem/frontend-next-mui";
 
 export interface SectionIntroProps {
   eyebrow?: string;

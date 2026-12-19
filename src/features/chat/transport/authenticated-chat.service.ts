@@ -1,4 +1,4 @@
-import { endpoint, HttpMethods } from "@novacore/frontend-foundation";
+import { endpoint, HttpMethods } from "@novacore-ecosystem/frontend-foundation";
 
 import { httpClient } from "@/shared/lib/api/client";
 

@@ -1,4 +1,4 @@
-import { createHttpClient } from "@novacore/frontend-foundation";
+import { createHttpClient } from "@novacore-ecosystem/frontend-foundation";
 
 import { env } from "@/shared/lib/env";
 

@@ -1,6 +1,7 @@
 import { type NextRequest } from "next/server";
 
 import { serverApiOrigin } from "@/shared/lib/env";
+import { SESSION_COOKIE } from "@/shared/lib/server/session";
 
 const UPSTREAM_TIMEOUT_MS = 60_000;
 
@@ -32,6 +33,9 @@ export async function proxyToBackend(request: NextRequest): Promise<Response> {
     const value = request.headers.get(name);
     if (value !== null) headers.set(name, value);
   }
+
+  const sessionToken = request.cookies.get(SESSION_COOKIE)?.value;
+  if (sessionToken && !headers.has("authorization")) headers.set("authorization", `Bearer ${sessionToken}`);
 
   const hasBody = request.method !== "GET" && request.method !== "HEAD";
 

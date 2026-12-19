@@ -1,11 +1,11 @@
-import { AUTH_COOKIE_NAMES, buildInitialAuthState } from "@novacore/frontend-foundation";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
-import { getTranslator, toTenantBundle } from "@/i18n";
+import { getTenantOverrides, getTranslator } from "@/i18n";
+import { SESSION_COOKIE, isTokenLive } from "@/shared/lib/server/session";
 import { isLandingLocale, LANDING_LOCALES } from "@/i18n/locale";
-import { getBootstrap } from "@/shared/lib/bootstrap/get-bootstrap";
+import { bootstrapBrand, bootstrapFavicon, getBootstrap } from "@/shared/lib/bootstrap/get-bootstrap";
 import { env } from "@/shared/lib/env";
 
 import "../globals.css";
@@ -28,12 +28,12 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
   if (!isLandingLocale(locale)) return {};
 
   const t = await getTranslator(locale);
-  const bootstrap = await getBootstrap();
-  const brand = bootstrap?.tenant?.name ?? t("common.brand.name");
+  const bootstrap = await getBootstrap(locale);
+  const brand = bootstrapBrand(bootstrap) ?? t("common.brand.name");
   return {
     metadataBase: new URL(env.siteUrl),
     title: { default: brand, template: `%s · ${brand}` },
-    icons: bootstrap?.tenant?.faviconUrl ? { icon: bootstrap.tenant.faviconUrl } : undefined,
+    icons: bootstrapFavicon(bootstrap) ? { icon: bootstrapFavicon(bootstrap) } : undefined,
   };
 }
 
@@ -43,13 +43,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   const t = await getTranslator(locale);
 
-  const tenantTranslations = toTenantBundle(await getBootstrap());
+  const tenantTranslations = await getTenantOverrides(locale);
 
   const cookieStore = await cookies();
-  const initialAuthState = buildInitialAuthState({
-    accessToken: cookieStore.get(AUTH_COOKIE_NAMES.accessToken)?.value,
-    refreshToken: cookieStore.get(AUTH_COOKIE_NAMES.refreshToken)?.value,
-  });
+  const initialAuthState = { hasSession: isTokenLive(cookieStore.get(SESSION_COOKIE)?.value) };
 
   return (
     <html lang={locale} suppressHydrationWarning>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, Box, Text } from "@novacore/frontend-next-mui";
+import { Avatar, Box, Text } from "@novacore-ecosystem/frontend-next-mui";
 import MuiBox from "@mui/material/Box";
 import { alpha, useTheme } from "@mui/material/styles";
 import { MessageCircle, TrendingUp } from "lucide-react";

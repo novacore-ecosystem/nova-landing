@@ -1,6 +1,6 @@
 "use client";
 
-import { Header, type HeaderProps } from "@novacore/frontend-next-mui";
+import { Header, type HeaderProps } from "@novacore-ecosystem/frontend-next-mui";
 import { alpha, useTheme } from "@mui/material/styles";
 
 /** `Header` with a translucent, blurred bar so the page backdrop shows through while scrolling — theme-derived alpha, separate for Light and Dark. */

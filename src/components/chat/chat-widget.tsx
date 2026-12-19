@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, Box, Button, IconButton, Text, TextField } from "@novacore/frontend-next-mui";
+import { Avatar, Box, Button, IconButton, Text, TextField } from "@novacore-ecosystem/frontend-next-mui";
 import MuiBox from "@mui/material/Box";
 import { MessageCircle, Send, X } from "lucide-react";
 import * as React from "react";

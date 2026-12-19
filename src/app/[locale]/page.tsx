@@ -1,7 +1,7 @@
 import MuiBox from "@mui/material/Box";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Button } from "@novacore/frontend-next-mui";
+import { Button } from "@novacore-ecosystem/frontend-next-mui";
 
 import { getTranslator } from "@/i18n";
 import { isLandingLocale, LANDING_LOCALES } from "@/i18n/locale";

@@ -1,7 +1,7 @@
 "use client";
 
 import { alpha, useTheme } from "@mui/material/styles";
-import { HeroSection, type HeroSectionProps } from "@novacore/frontend-next-mui";
+import { HeroSection, type HeroSectionProps } from "@novacore-ecosystem/frontend-next-mui";
 
 /**
  * Wraps `HeroSection` to apply the real downloaded background asset (`public/images/

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@novacore/frontend-next-mui", "@novacore/frontend-foundation"],
+  transpilePackages: ["@novacore-ecosystem/frontend-next-mui", "@novacore-ecosystem/frontend-foundation"],
 };
 
 export default nextConfig;

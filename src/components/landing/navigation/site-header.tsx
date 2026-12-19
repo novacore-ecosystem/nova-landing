@@ -1,9 +1,9 @@
-import { Box, Button, NavigationMenu, Text, type NavigationItem } from "@novacore/frontend-next-mui";
+import { Box, Button, NavigationMenu, Text, type NavigationItem } from "@novacore-ecosystem/frontend-next-mui";
 import { Sparkles } from "lucide-react";
 
 import { getTranslator } from "@/i18n";
 import type { LandingLocale } from "@/i18n/locale";
-import { getBootstrap } from "@/shared/lib/bootstrap/get-bootstrap";
+import { bootstrapBrand, getBootstrap } from "@/shared/lib/bootstrap/get-bootstrap";
 import { AuthHeaderControl } from "@/components/auth/auth-header-control";
 import { GlassHeader } from "@/components/landing/visual/glass-header";
 import { Surface } from "@/components/landing/visual/surface";
@@ -19,8 +19,8 @@ import { ThemeToggle } from "./theme-toggle";
  */
 export async function SiteHeader({ locale }: { locale: LandingLocale }) {
   const t = await getTranslator(locale);
-  const bootstrap = await getBootstrap();
-  const brand = bootstrap?.tenant?.name ?? t("common.brand.name");
+  const bootstrap = await getBootstrap(locale);
+  const brand = bootstrapBrand(bootstrap) ?? t("common.brand.name");
 
   const items: NavigationItem[] = [
     { label: t("nav.links.features"), href: "#features" },

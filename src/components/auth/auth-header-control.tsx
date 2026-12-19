@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, Box, Button, IconButton, Text } from "@novacore/frontend-next-mui";
+import { Avatar, Box, Button, IconButton, Text } from "@novacore-ecosystem/frontend-next-mui";
 import { LogOut } from "lucide-react";
 import * as React from "react";
 

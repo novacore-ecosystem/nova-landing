@@ -1,23 +1,31 @@
 import { cache } from "react";
-import { BootstrapEndpoints, type TenantBootstrapResponse } from "@novacore/frontend-foundation";
+import { createBootstrapLoader, type AppBootstrap } from "@novacore-ecosystem/frontend-foundation";
 
-import { httpClient } from "@/shared/lib/api/client";
-import { env } from "@/shared/lib/env";
+import { env, serverApiOrigin } from "@/shared/lib/env";
+
+const loader = createBootstrapLoader({
+  baseUrl: `${serverApiOrigin()}/api/tenancy`,
+  clientKey: env.tenantClientKey,
+  timeoutMs: 2000,
+});
 
 /**
- * Server-only, anonymous read of Auth's `GET /bootstrap` (tenant resolved by the client's default
- * `X-Tenant-Client-Key` header) — `cache()`-wrapped so every Server Component can call it without
- * re-fetching within a request. Not the client-reactive Bootstrap layer (see `.wolf/STATUS.md`).
- *
- * Must degrade gracefully: with no tenant key configured, or no backend reachable (also true at
- * `next build`), every failure resolves to `null` rather than throwing or stalling the page.
+ * Server-only anonymous read of the tenant bootstrap of a language, cached per request.
+ * Resolves to null with no tenant key configured; a failed request serves an empty document
  */
-export const getBootstrap = cache(async (): Promise<TenantBootstrapResponse | null> => {
+export const getBootstrap = cache(async (language: string): Promise<AppBootstrap | null> => {
   if (!env.tenantClientKey) return null;
-
-  try {
-    return await httpClient.execute(BootstrapEndpoints.get, undefined, { timeout: 2000 });
-  } catch {
-    return null;
-  }
+  return await loader.load(language);
 });
+
+/** Brand name set by the tenant, if any */
+export function bootstrapBrand(bootstrap: AppBootstrap | null): string | undefined {
+  const value = bootstrap?.settings.brandName;
+  return typeof value === "string" && value ? value : undefined;
+}
+
+/** Favicon URL set by the tenant, if any */
+export function bootstrapFavicon(bootstrap: AppBootstrap | null): string | undefined {
+  const value = bootstrap?.settings.faviconUrl;
+  return typeof value === "string" && value ? value : undefined;
+}

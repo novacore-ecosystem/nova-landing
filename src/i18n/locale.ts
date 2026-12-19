@@ -6,7 +6,7 @@ export {
   resolveLocale,
   type Locale,
   type LocaleMetadata,
-} from "@novacore/frontend-foundation";
+} from "@novacore-ecosystem/frontend-foundation";
 
 /**
  * The locales nova-landing actually ships content for — a subset of `frontend-foundation`'s

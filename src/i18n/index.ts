@@ -1,4 +1,4 @@
-export { getTranslator, toTenantBundle } from "./get-translator";
+export { getTenantOverrides, getTranslator } from "./get-translator";
 export { I18nProvider, useTranslation } from "./i18n-provider";
 export {
   DEFAULT_LOCALE,

@@ -1,6 +1,6 @@
 "use client";
 
-import { Container, Grid, Heading, Text } from "@novacore/frontend-next-mui";
+import { Container, Grid, Heading, Text } from "@novacore-ecosystem/frontend-next-mui";
 import MuiBox from "@mui/material/Box";
 import { Languages, MessageCircle, Rocket, Search, Smartphone, TrendingUp, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";

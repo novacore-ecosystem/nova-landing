@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog, DialogContent, DialogFooter, Form, FormField, PasswordField, TextField, Button, Text } from "@novacore/frontend-next-mui";
+import { Dialog, DialogContent, DialogFooter, Form, FormField, PasswordField, TextField, Button, Text } from "@novacore-ecosystem/frontend-next-mui";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 
@@ -17,7 +17,7 @@ export interface LoginModalProps {
  * The header's "Log in" entry point (see the plan's decision: modal, not a separate route — this
  * is a single-page marketing site, visitors shouldn't have to navigate away). First real
  * `react-hook-form` + `zod` consumer in nova-landing; `TextField`/`PasswordField`
- * (`@novacore/frontend-next-mui`) are controlled `value`/`onChange(value)` components rather than
+ * (`@novacore-ecosystem/frontend-next-mui`) are controlled `value`/`onChange(value)` components rather than
  * native-input `register()` targets, so fields are wired via `Controller`.
  */
 export function LoginModal({ open, onClose }: LoginModalProps) {
@@ -41,7 +41,7 @@ export function LoginModal({ open, onClose }: LoginModalProps) {
   }
 
   const onSubmit = handleSubmit((values) => {
-    void authSession.login(values).then((session) => {
+    void authSession.login({ identifier: values.email, password: values.password }).then((session) => {
       if (session) handleClose();
     });
   });

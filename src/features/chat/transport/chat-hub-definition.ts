@@ -1,4 +1,4 @@
-import { hub } from "@novacore/frontend-foundation/realtime";
+import { hub } from "@novacore-ecosystem/frontend-foundation/realtime";
 
 import type { RawChatMessageDto } from "./chat-messages.mapper";
 

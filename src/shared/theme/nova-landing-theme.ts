@@ -1,4 +1,4 @@
-import type { ThemeConfig } from "@novacore/frontend-next-mui/theme";
+import type { ThemeConfig } from "@novacore-ecosystem/frontend-next-mui/theme";
 
 /**
  * nova-landing's own visual identity — deliberately not reusing `nova-console`'s or `nova-wcm`'s

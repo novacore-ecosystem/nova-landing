@@ -1,7 +1,7 @@
 "use client";
 
 import MuiBox from "@mui/material/Box";
-import { Container, Heading, Text } from "@novacore/frontend-next-mui";
+import { Container, Heading, Text } from "@novacore-ecosystem/frontend-next-mui";
 
 import { Surface } from "@/components/landing/visual/surface";
 
