@@ -72,3 +72,6 @@ model, shallow SEO fields, and no testimonials/FAQ/pricing content types today. 
 on that, the relevant data is served from `src/mocks/*`, each file documenting exactly what
 backend/admin capability it's standing in for via a `// TODO` comment. Swapping a mock for a real
 source should only ever require changing that one file.
+
+## Tasks
+Open and done work is tracked in `Tasks/README.md`.
