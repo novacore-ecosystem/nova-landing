@@ -29,6 +29,7 @@ export class SignalRChatTransport implements ChatTransport {
   private client: RealtimeClient | null = null;
   private connectPromise: Promise<RealtimeClient> | null = null;
   private readonly ownMessageIds = new Set<string>();
+  private activeConversationId: string | null = null;
 
   private getClient(): RealtimeClient {
     this.client ??= createRealtimeClient({ hubUrl: env.chatHubUrl, withCredentials: true });
@@ -49,15 +50,15 @@ export class SignalRChatTransport implements ChatTransport {
   }
 
   async startConversation(input: StartConversationInput): Promise<ChatSession> {
-    const { conversationId } = await authenticatedChatService.createConversation(input.reason);
-    const client = await this.ensureConnected();
-    await client.forHub(ChatHub).invoke("JoinConversation", conversationId);
+    const conversationId = await authenticatedChatService.startConversation(input.reason);
+    await this.ensureConnected();
+    this.activeConversationId = conversationId;
     return { conversationId };
   }
 
   async sendMessage(session: ChatSession, content: string): Promise<void> {
-    const { messageId } = await authenticatedChatService.sendMessage(session.conversationId, content);
-    this.ownMessageIds.add(messageId);
+    const { id } = await authenticatedChatService.sendMessage(session.conversationId, content);
+    this.ownMessageIds.add(id);
   }
 
   async getStatus(session: ChatSession): Promise<ConversationLifecycleStatus> {
@@ -72,7 +73,8 @@ export class SignalRChatTransport implements ChatTransport {
   onMessageReceived(handler: (content: string) => void): () => void {
     return this.getClient()
       .forHub(ChatHub)
-      .subscribe("ReceiveMessage", (message) => {
+      .subscribe("message.received", (message) => {
+        if (message.conversationId !== this.activeConversationId) return;
         if (this.ownMessageIds.delete(message.id)) return;
         handler(message.content);
       });
