@@ -1,10 +1,16 @@
-# Nova Landing
+# nova-landing
+Reference landing-page site for NovaCore customers: SEO-first, bilingual, driven by WCM data, with the visitor chat widget
 
-A production-quality, reusable NovaCore landing-page foundation — SEO-first, Bootstrap/WCM-driven,
-bilingual (English/Vietnamese), with a first-class decoupled Chat subsystem. Built to demo well
-today and to be cloned for a real customer tomorrow without a rewrite: customization is expected
-to touch theme, branding, content, and Bootstrap/WCM configuration — not the underlying
-architecture, providers, SEO plumbing, i18n, caching, or reusable sections.
+## What it is for
+A public website template that shows what a customer site built on NovaCore looks like. It is cloned and re-branded per customer who wants NovaCore to host their landing page. Customers who already have their own site do not need it: they embed the NovaCore chat, product-list and article-list widgets instead.
+
+## Scope
+**Owns:** the public pages (home, sections, pricing, FAQ), locale routing, SEO metadata, sitemap and robots, the visitor-side chat widget and visitor sign-in.
+**Does not own:** writing the content (`nova-wcm`), handling chat conversations as an agent (`nova-cs`), accounts and teams (`nova-account`).
+
+## Place in NovaCore
+Delivery plane. Reads site content and bootstrap data from the content service through the gateway; talks to the chat service for visitor chat. Parts that WCM cannot provide yet (pricing, some SEO) are mocks in `src/mocks`.
+Status: Mockup for the parts without a backend, working for the rest.
 
 ## Stack
 
