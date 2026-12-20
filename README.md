@@ -81,3 +81,9 @@ source should only ever require changing that one file.
 
 ## Tasks
 Open and done work is tracked in `Tasks/README.md`.
+
+## Using it as a template
+1. Clone and re-brand: theme, logo, copy and locale files under `src/i18n`.
+2. Point it at the tenant: gateway origin and client key in `.env.local`.
+3. Replace the mocks in `src/mocks` (`pricing`, `seo`, `landing-page`) as the content service provides each source; they are the only parts not driven by real data.
+4. Customers with their own site skip this app and embed the widgets (chat, articles, products, contact form) configured in `nova-wcm` under Integrations.
