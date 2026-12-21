@@ -3,8 +3,8 @@
 import { createTranslator, DEFAULT_LOCALE, TRANSLATION_RESOURCES, type TranslationDictionary, type Translator } from "@novacore-ecosystem/frontend-foundation";
 import * as React from "react";
 
-import { LANDING_TRANSLATIONS } from "./resources";
-import type { LandingLocale } from "./locale";
+import { LANDING_TRANSLATIONS } from "../resources";
+import type { LandingLocale } from "../locale";
 
 interface I18nContextValue {
   locale: LandingLocale;

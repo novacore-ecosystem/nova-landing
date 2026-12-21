@@ -6,7 +6,7 @@ import * as React from "react";
 
 import { useTranslation } from "@/i18n";
 import { authSession, useAuthSession } from "@/features/auth/use-auth-session";
-import { LoginModal } from "@/components/auth/login-modal";
+import { LoginModal } from "./components/login-modal";
 
 /**
  * The header's session-reactive slice — guest sees "Log in" (opens `LoginModal`), authenticated

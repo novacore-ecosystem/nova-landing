@@ -4,12 +4,12 @@ import { Sparkles } from "lucide-react";
 import { getTranslator } from "@/i18n";
 import type { LandingLocale } from "@/i18n/locale";
 import { bootstrapBrand, getBootstrap } from "@/shared/lib/bootstrap/get-bootstrap";
-import { AuthHeaderControl } from "@/components/auth/auth-header-control";
-import { GlassHeader } from "@/components/landing/visual/glass-header";
+import { AuthHeaderControl } from "./components/auth-header-control";
+import { GlassHeader } from "./components/glass-header";
 import { Surface } from "@/components/landing/visual/surface";
 
-import { LocaleSwitcher } from "./locale-switcher";
-import { ThemeToggle } from "./theme-toggle";
+import { LocaleSwitcher } from "./components/locale-switcher";
+import { ThemeToggle } from "./components/theme-toggle";
 
 /**
  * Server component: builds nav copy/links from the translator (crawlable real `<a>` items via

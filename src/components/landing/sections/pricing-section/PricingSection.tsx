@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import { Surface } from "@/components/landing/visual/surface";
 import type { PricingPlan } from "@/mocks/pricing.mock";
 
-import { SectionIntro } from "./section-intro";
+import { SectionIntro } from "../section-intro";
 
 export interface PricingSectionProps {
   eyebrow: string;
