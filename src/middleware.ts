@@ -50,6 +50,6 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     /* Skip Next.js internals, API routes, and files with an extension (static assets). */
-    "/((?!_next|api|.*\\..*).*)",
+    "/((?!_next|api|embed(?:/|$)|.*\\..*).*)",
   ],
 };
