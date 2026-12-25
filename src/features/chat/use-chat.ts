@@ -6,6 +6,9 @@ import { useAuthSession } from "@/features/auth/use-auth-session";
 import { ConsoleChatAnalytics } from "./analytics/chat-analytics";
 import { createLocalStorageChatSessionStorage } from "./session/chat-session-storage";
 import { useChatStore } from "./store/chat-store";
+import { env } from "@/shared/lib/env";
+import { MockChatTransport } from "./transport/mock-chat-transport";
+import type { ChatTransport } from "./transport/chat-transport";
 import { RestChatTransport } from "./transport/rest-chat-transport";
 import { SignalRChatTransport } from "./transport/signalr-chat-transport";
 import type { StartConversationInput } from "./types";
@@ -15,7 +18,7 @@ import type { StartConversationInput } from "./types";
 // contract (matches the real backend's guest endpoints exactly); authenticated visitors get the
 // live SignalR transport (see `signalr-chat-transport.ts`). `useChat` below picks between them
 // per render based on session status — the UI never imports either directly.
-const restTransport = new RestChatTransport();
+const restTransport: ChatTransport = env.chatMock ? new MockChatTransport() : new RestChatTransport();
 const signalRTransport = new SignalRChatTransport();
 const analytics = new ConsoleChatAnalytics();
 const sessionStorage = createLocalStorageChatSessionStorage();

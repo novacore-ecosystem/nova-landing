@@ -3,8 +3,12 @@ import type { ChatMessage, ChatStoreState } from "@novacore-ecosystem/frontend-f
 
 import { env } from "@/shared/lib/env";
 
+import { listenMockReplies } from "./embed-chat.mock";
+
 /** Feeds the chat store from the hub with the guest token; returns the disconnect */
 export function connectGuestHub(token: string, store: () => ChatStoreState): () => void {
+  if (env.chatMock) return listenMockReplies(message => store().receive(message));
+
   const client = createRealtimeClient({
     hubUrl: env.chatHubUrl,
     tokenProvider: { getAccessToken: () => token },

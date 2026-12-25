@@ -47,4 +47,6 @@ export const env = {
    */
   appCode: process.env.NEXT_PUBLIC_APP_CODE ?? "",
   chatHubUrl: chatHubUrl(),
+  /** Review mode: the guest widget talks to an in-memory transport instead of the chat service */
+  chatMock: process.env.NEXT_PUBLIC_CHAT_MOCK === "true",
 } as const;

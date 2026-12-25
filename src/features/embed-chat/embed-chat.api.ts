@@ -2,6 +2,7 @@ import type { ChatGateway, ChatMessage } from "@novacore-ecosystem/frontend-foun
 
 import { env } from "@/shared/lib/env";
 
+import { createMockChatGateway, mockGuestSession } from "./embed-chat.mock";
 import {
   DEFAULT_EMBED_CHAT_SETTINGS,
   type EmbedChatSettings,
@@ -51,6 +52,8 @@ export async function startGuestChat(input: {
   phone?: string;
   reason?: string;
 }): Promise<GuestChatSession> {
+  if (env.chatMock) return mockGuestSession();
+
   const guest = await call<{ contactId: string; accessToken: string; expiresAt: string }>(
     "/chat/guest-sessions",
     {
@@ -72,6 +75,8 @@ export async function startGuestChat(input: {
 
 /** Whether a stored session still answers; false when the conversation is gone or closed */
 export async function isChatOpen(session: GuestChatSession): Promise<boolean> {
+  if (env.chatMock) return true;
+
   try {
     const conversation = await call<{ status: string }>(
       `/chat/conversations/${session.conversationId}`,
@@ -86,6 +91,8 @@ export async function isChatOpen(session: GuestChatSession): Promise<boolean> {
 
 /** Gateway of the shared chat core for one guest session */
 export function createGuestChatGateway(token: string): ChatGateway {
+  if (env.chatMock) return createMockChatGateway();
+
   return {
     listMessages: ({ conversationId, beforeSequence, afterSequence, limit }) => {
       const query = new URLSearchParams({ limit: String(limit) });
