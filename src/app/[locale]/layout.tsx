@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { getTenantOverrides, getTranslator } from "@/i18n";
-import { SESSION_COOKIE, isTokenLive } from "@/shared/lib/server/session";
+import { appSession, cookieReader } from "@/shared/lib/server/session";
 import { isLandingLocale, LANDING_LOCALES } from "@/i18n/locale";
 import { bootstrapBrand, bootstrapFavicon, getBootstrap } from "@/shared/lib/bootstrap/get-bootstrap";
 import { env } from "@/shared/lib/env";
@@ -46,7 +46,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const tenantTranslations = await getTenantOverrides(locale);
 
   const cookieStore = await cookies();
-  const initialAuthState = { hasSession: isTokenLive(cookieStore.get(SESSION_COOKIE)?.value) };
+  const initialAuthState = { hasSession: appSession.isSignedIn(cookieReader(cookieStore)) };
 
   return (
     <html lang={locale} suppressHydrationWarning>

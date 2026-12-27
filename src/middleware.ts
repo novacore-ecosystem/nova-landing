@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { appSession } from "@/shared/lib/server/session";
+
 /**
  * Deliberately NOT imported from `@/i18n/locale` (which re-exports `@novacore-ecosystem/frontend-foundation`)
  * — that package's root barrel also pulls in its `http`/`realtime` modules (axios, SignalR), which
@@ -36,15 +38,21 @@ function negotiateLocale(acceptLanguage: string | null): LandingLocale {
  * Redirects `/` and any unprefixed path to `/{locale}/...`, negotiated from `Accept-Language` on
  * first visit. Already-prefixed paths (including a non-default locale) pass through untouched.
  */
-export function middleware(request: NextRequest) {
+function redirectToLocale(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (LOCALE_PREFIX_PATTERN.test(pathname)) return NextResponse.next();
+  if (LOCALE_PREFIX_PATTERN.test(pathname))
+    return NextResponse.next({ request: { headers: request.headers } });
 
   const locale = negotiateLocale(request.headers.get("accept-language"));
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);
+}
+
+/** Renews the session before a page renders, then applies locale routing */
+export function middleware(request: NextRequest) {
+  return appSession.middleware(request, redirectToLocale);
 }
 
 export const config = {

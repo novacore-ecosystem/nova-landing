@@ -20,6 +20,7 @@
     "@hookform/resolvers": "^5.7.1",
     "@microsoft/signalr": "^8.0.7",
     "@novacore-ecosystem/frontend-foundation": "file:../common/frontend-foundation",
+    "@novacore-ecosystem/frontend-next": "file:../common/frontend-nextjs/packages/next",
     "@novacore-ecosystem/frontend-next-mui": "file:../common/frontend-nextjs/packages/mui",
     "@tanstack/react-query": "^5.65.0",
     "lucide-react": "^0.475.0",

@@ -1,7 +1,7 @@
 import { type NextRequest } from "next/server";
 
 import { serverApiOrigin } from "@/shared/lib/env";
-import { SESSION_COOKIE } from "./session";
+import { appSession, cookieReader } from "./session";
 
 const UPSTREAM_TIMEOUT_MS = 60_000;
 
@@ -11,7 +11,6 @@ const FORWARDED_REQUEST_HEADERS = [
   "accept-language",
   "authorization",
   "content-type",
-  "cookie",
   "if-match",
   "if-none-match",
   "user-agent",
@@ -34,25 +33,36 @@ export async function proxyToBackend(request: NextRequest): Promise<Response> {
     if (value !== null) headers.set(name, value);
   }
 
-  const sessionToken = request.cookies.get(SESSION_COOKIE)?.value;
-  if (sessionToken && !headers.has("authorization")) headers.set("authorization", `Bearer ${sessionToken}`);
-
+  // Buffered so the call can be sent again after a token renewal
   const hasBody = request.method !== "GET" && request.method !== "HEAD";
+  const body = hasBody ? await request.arrayBuffer() : undefined;
 
-  let upstream: Response;
-  try {
-    upstream = await fetch(`${origin}${pathname}${search}`, {
+  const send = (accessToken?: string) => {
+    const authorized = new Headers(headers);
+    if (accessToken && !authorized.has("authorization"))
+      authorized.set("authorization", `Bearer ${accessToken}`);
+
+    return fetch(`${origin}${pathname}${search}`, {
       method: request.method,
-      headers,
-      body: hasBody ? request.body : undefined,
-      // @ts-expect-error `duplex` is required by Node's fetch for streamed request bodies but missing from the DOM typings.
-      duplex: hasBody ? "half" : undefined,
+      headers: authorized,
+      body,
       redirect: "manual",
       cache: "no-store",
       signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
-  } catch {
-    return Response.json({ success: false, message: "Backend is unreachable." }, { status: 502 });
+  };
+
+  let upstream: Response;
+  try {
+    upstream = await appSession.run(
+      cookieReader(request.cookies),
+      request.headers,
+      send);
+  } catch (error) {
+    console.error(`[api-proxy] fetch to ${origin}${pathname} failed`, error);
+    return Response.json(
+      { success: false, message: "Backend is unreachable." },
+      { status: 502 });
   }
 
   const responseHeaders = new Headers();
